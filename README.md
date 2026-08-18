@@ -104,7 +104,7 @@ docker compose exec database psql -U admin -d test -f /sql/init/03_analyze.sql
 
 Шаблон разбора запроса:
 
-```sql
+```text
 EXPLAIN (ANALYZE, BUFFERS, SETTINGS) <запрос>;
 ```
 
@@ -117,7 +117,7 @@ EXPLAIN (ANALYZE, BUFFERS, SETTINGS) <запрос>;
 3. После экспериментов с индексами возвращать стенд в исходное состояние —
    иначе задачи «до индекса» перестанут воспроизводиться:
 
-```sql
+```text
 -- посмотреть, что успел насоздавать
 SELECT indexrelname FROM pg_stat_user_indexes WHERE relname = 'orders';
 DROP INDEX <имя>;
